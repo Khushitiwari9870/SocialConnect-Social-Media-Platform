@@ -1,3 +1,4 @@
+
 # SocialConnect
 
 Simple social media platform built with Django.
@@ -25,3 +26,4 @@ python manage.py runserver
 Notes
 - This project uses SQLite and stores media in `/media` during development.
 - Replace `SECRET_KEY` in `socialconnect/settings.py` for production and set `DEBUG = False`.
+# SocialConnect-Social-Media-Platform
