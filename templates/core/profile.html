@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="card mb-3">
+    <div class="profile-card">
+      {% if profile and profile.image %}<img src="{{ profile.image.url }}" alt="profile" />{% else %}<img src="/static/img/default-avatar.png" alt="profile">{% endif %}
+      <div>
+        <h3 class="mb-0">{{ profile_user.username }}</h3>
+        <p class="text-muted">{{ profile.bio }}</p>
+        <div class="d-flex gap-2 align-items-center">
+        {% if user.is_authenticated and user.username != profile_user.username %}
+          <form method="post" action="/profile/{{ profile_user.username }}/follow/">{% csrf_token %}
+            <button class="btn btn-sm btn-primary">{% if is_following %}Unfollow{% else %}Follow{% endif %}</button>
+          </form>
+        {% elif user.is_authenticated and user.username == profile_user.username %}
+          <a class="btn btn-sm btn-outline-primary" href="/profile/edit/">Edit Profile</a>
+        {% endif %}
+        <div class="ms-2">
+          <a class="text-muted" href="/profile/{{ profile_user.username }}/followers/">Followers</a> ·
+          <a class="text-muted ms-1" href="/profile/{{ profile_user.username }}/following/">Following</a>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    {% for post in posts %}
+      <div class="col-12 col-md-6">
+        <div class="card mb-3">
+          <div class="card-body">
+            <p>{{ post.content|truncatechars:120 }}</p>
+            {% if post.image %}<img src="{{ post.image.url }}" class="post-image mt-2"/>{% endif %}
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>No posts yet.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

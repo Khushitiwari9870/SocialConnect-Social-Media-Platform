@@ -1,0 +1,57 @@
+:root{
+	--bg:#f6f7fb;
+	--card:#ffffff;
+	--muted:#6b7280;
+	--primary-start:#6a11cb;
+	--primary-end:#2575fc;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+	font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	background:linear-gradient(180deg,var(--bg),#eef2ff);
+	color:#111827;
+	margin:0;
+}
+.nav-gradient{
+	background:linear-gradient(90deg,var(--primary-start),var(--primary-end));
+}
+.brand-logo{
+	width:36px;height:36px;background:rgba(255,255,255,0.15);border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.08);
+}
+.brand-text{font-weight:700;color:#fff}
+
+.container{max-width:1100px}
+
+.card{background:var(--card);border-radius:12px;border:none;box-shadow:0 6px 18px rgba(15,23,42,0.06);transition:transform .18s ease, box-shadow .18s ease;overflow:hidden}
+.card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(15,23,42,0.12)}
+.card .card-body{padding:1rem}
+
+.post-card{margin-bottom:1.25rem}
+.post-header{display:flex;gap:12px;align-items:center}
+.post-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 2px 8px rgba(16,24,40,0.08)}
+.post-username{font-weight:600}
+.post-meta{font-size:.85rem;color:var(--muted)}
+
+.post-image{width:100%;max-height:520px;object-fit:cover;background:#f3f4f6}
+
+.post-actions{display:flex;gap:10px;align-items:center;padding:0.75rem 1rem;border-top:1px solid #f3f4f6}
+.btn-like{background:transparent;border:none;color:var(--muted);cursor:pointer}
+.btn-like.liked{color:#e0245e}
+
+.profile-card{display:flex;gap:16px;align-items:center;padding:1rem}
+.profile-card img{width:96px;height:96px;border-radius:50%;object-fit:cover}
+
+.fade-in-up{animation:fadeUp .35s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Responsive */
+@media (max-width:768px){
+	.container{padding:0 12px}
+	.post-avatar{width:40px;height:40px}
+	.profile-card{flex-direction:row}
+}
+
+/* forms */
+.form-card{padding:1rem;background:linear-gradient(180deg,#fff,#fbfdff);border-radius:12px}
+

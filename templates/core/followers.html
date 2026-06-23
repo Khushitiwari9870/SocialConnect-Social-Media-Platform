@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h3>Followers of {{ profile_user.username }}</h3>
+  <ul>
+    {% for f in followers %}
+      <li><a href="/profile/{{ f.follower.username }}/">{{ f.follower.username }}</a></li>
+    {% empty %}
+      <li>No followers yet.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
